@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cloud Run Demo — Explainer</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 18mm 16mm;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: #1f2937;
+        line-height: 1.55;
+        font-size: 12.5px;
+        margin: 0;
+      }
+      h1 { font-size: 27px; margin: 0 0 2px; color: #0f2d6b; }
+      h2 {
+        font-size: 17px;
+        margin: 26px 0 8px;
+        color: #1a3a8f;
+        border-bottom: 2px solid #e3e9f5;
+        padding-bottom: 5px;
+      }
+      h3 { font-size: 14px; margin: 16px 0 4px; color: #1a3a8f; }
+      p { margin: 7px 0; }
+      code, .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        background: #f1f4f9;
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-size: 11.5px;
+      }
+      pre {
+        background: #0f1b33;
+        color: #e6edf7;
+        padding: 12px 14px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+      pre code { background: none; color: inherit; padding: 0; }
+      a { color: #1a56db; text-decoration: none; }
+
+      .lead { color: #4b5563; font-size: 13.5px; margin-top: 2px; }
+      .header {
+        border-left: 5px solid #2a5298;
+        padding-left: 14px;
+        margin-bottom: 6px;
+      }
+      .urlbox {
+        background: linear-gradient(135deg, #1a2a6c, #2a5298);
+        color: #fff;
+        padding: 14px 18px;
+        border-radius: 10px;
+        margin: 16px 0;
+        font-size: 13px;
+      }
+      .urlbox .u {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13.5px;
+        font-weight: 600;
+        word-break: break-all;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 24px;
+        background: #f7f9fc;
+        border: 1px solid #e3e9f5;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin: 12px 0;
+      }
+      .facts div { font-size: 12px; }
+      .facts b { color: #0f2d6b; }
+      table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
+      th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e5e7eb; }
+      th { background: #eef2fb; color: #0f2d6b; }
+      td.path { font-family: ui-monospace, Menlo, monospace; white-space: nowrap; }
+      figure { margin: 12px 0; text-align: center; }
+      figure img { max-width: 100%; border: 1px solid #e3e9f5; border-radius: 8px; }
+      .arch img { max-height: 560px; }
+      figcaption { color: #6b7280; font-size: 10.5px; margin-top: 5px; }
+      .note {
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 11.5px;
+        margin: 12px 0;
+      }
+      .page-break { page-break-before: always; }
+      .muted { color: #6b7280; font-size: 10.5px; }
+      ol, ul { margin: 6px 0 6px 0; padding-left: 20px; }
+      li { margin: 3px 0; }
+      .footer { margin-top: 28px; border-top: 1px solid #e5e7eb; padding-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <!-- ===================== PAGE 1 ===================== -->
+    <div class="header">
+      <h1>☁️ Cloud Run Demo</h1>
+      <div class="lead">A tiny Python / Flask web app, deployed serverlessly on Google Cloud Run.</div>
+    </div>
+
+    <div class="urlbox">
+      Live public URL &nbsp;→<br />
+      <span class="u">https://cloud-run-demo-107009355310.asia-northeast1.run.app</span>
+    </div>
+
+    <h2>1. What this is</h2>
+    <p>
+      This is a minimal demonstration web application built with
+      <b>Flask</b> (Python) and served by <b>gunicorn</b> inside a container. It runs on
+      <b>Google Cloud Run</b>, a fully managed serverless platform that runs stateless
+      containers and exposes them on a public HTTPS URL, scaling automatically from
+      <b>zero</b> to many instances based on traffic.
+    </p>
+    <p>
+      The app is intentionally simple but not trivial: instead of a static "hello world", it
+      <b>introspects the container it is running in</b> and displays live runtime facts. Most
+      of these are values Cloud Run injects into the environment (the service name
+      <code>K_SERVICE</code> and revision <code>K_REVISION</code>) or exposes via the GCP
+      <b>metadata server</b> (region, project id, instance id). Open the URL and you see the
+      exact revision and instance currently handling your request.
+    </p>
+
+    <div class="facts">
+      <div><b>Framework</b><br />Flask 3.1 + gunicorn 23</div>
+      <div><b>Runtime</b><br />Python 3.12 (slim container)</div>
+      <div><b>Platform</b><br />Google Cloud Run (managed)</div>
+      <div><b>Region</b><br />asia-northeast1 (Tokyo)</div>
+      <div><b>Project</b><br />ephemeral-1d9a4</div>
+      <div><b>Service</b><br />cloud-run-demo</div>
+      <div><b>Access</b><br />Public (unauthenticated)</div>
+      <div><b>Scaling</b><br />0 → N instances, automatic</div>
+    </div>
+
+    <h2>2. Endpoints</h2>
+    <table>
+      <tr><th>Path</th><th>Method</th><th>Description</th></tr>
+      <tr><td class="path">/</td><td>GET</td><td>Styled landing page showing live runtime info</td></tr>
+      <tr><td class="path">/api/info</td><td>GET</td><td>The same runtime info as JSON</td></tr>
+      <tr><td class="path">/health</td><td>GET</td><td>Health check, returns <code>200 ok</code></td></tr>
+    </table>
+    <div class="note">
+      <b>Gotcha worth knowing:</b> the health route is <code>/health</code>, not the more common
+      <code>/healthz</code>. Google's frontend reserves the <code>/healthz</code> path and intercepts
+      it before requests ever reach your container, so a route registered at <code>/healthz</code>
+      silently returns Google's own 404. This was found during deployment and fixed by renaming the route.
+    </div>
+
+    <!-- ===================== PAGE 2 ===================== -->
+    <div class="page-break"></div>
+    <h2>3. Architecture &amp; how it works</h2>
+    <p>
+      There are two distinct flows: the <b>deploy-time</b> flow that turns source code into a
+      running service, and the <b>request-time</b> flow that serves each visitor.
+    </p>
+    <figure class="arch">
+      <img src="assets/architecture.png" alt="Cloud Run architecture diagram" />
+      <figcaption>Deploy-time pipeline (right) and request-time path (left).</figcaption>
+    </figure>
+
+    <h3>Deploy time — one command</h3>
+    <p>
+      Running <code>gcloud run deploy --source .</code> uploads the source and hands it to
+      <b>Cloud Build</b>, which builds a container image from the <code>Dockerfile</code>. The
+      image is pushed to <b>Artifact Registry</b>, and Cloud Run creates a new immutable
+      <b>revision</b> and shifts 100% of traffic to it. No local Docker build is required.
+    </p>
+
+    <h3>Request time — per visitor</h3>
+    <p>
+      A request hits the <b>Google Front End</b>, which terminates TLS, serves the public
+      <code>*.run.app</code> URL, and routes to the Cloud Run service. Cloud Run starts a
+      container instance if none is warm (a "cold start"), or reuses a running one. Inside the
+      container, <b>gunicorn</b> hands the request to the Flask app, which reads its environment
+      and queries the metadata server to render the live runtime facts.
+    </p>
+
+    <!-- ===================== PAGE 3 ===================== -->
+    <div class="page-break"></div>
+    <h2>4. The live app</h2>
+    <p>A screenshot of the running service. Every field is read live from the container at request time:</p>
+    <figure>
+      <img src="assets/screenshot.png" alt="Screenshot of the live Cloud Run app" />
+      <figcaption>The landing page at the public URL, showing the current revision and instance.</figcaption>
+    </figure>
+
+    <h2>5. How to use &amp; redeploy</h2>
+    <h3>Run locally</h3>
+    <pre><code>pip install -r requirements.txt
+python app.py            # → http://localhost:8080</code></pre>
+    <h3>Deploy / redeploy to Cloud Run</h3>
+    <pre><code>gcloud run deploy cloud-run-demo \
+  --source . \
+  --project ephemeral-1d9a4 \
+  --region asia-northeast1 \
+  --allow-unauthenticated</code></pre>
+    <p>Each redeploy creates a new revision; rollback is just routing traffic back to a prior one.</p>
+
+    <h3>Cost &amp; cleanup</h3>
+    <p>
+      Cloud Run bills only while a request is being served and scales to zero when idle, so an
+      idle demo costs effectively nothing (and fits in the free tier). To remove it entirely:
+    </p>
+    <pre><code>gcloud run services delete cloud-run-demo \
+  --region asia-northeast1 --project ephemeral-1d9a4</code></pre>
+
+    <div class="footer muted">
+      Cloud Run Demo · Flask + gunicorn on Google Cloud Run ·
+      source: github.com/kechengyang/cloud-run-test
+    </div>
+  </body>
+</html>
